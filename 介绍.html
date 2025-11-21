@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倪志俊 - 个人简历</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        /* 卡片通用样式 */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* 左侧边栏样式 */
+        .sidebar {
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+        }
+        
+        .profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 25px;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto 20px;
+        }
+        
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .title {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .contact-item i {
+            width: 30px;
+            color: #3498db;
+            font-size: 18px;
+        }
+        
+        /* 技能标签样式 */
+        .skills {
+            margin-top: 20px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background: #3498db;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        /* 右侧内容样式 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #e74c3c;
+        }
+        
+        .education-item, .honor-item {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .education-title, .honor-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .education-period, .honor-period {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .honor-list {
+            list-style-type: none;
+        }
+        
+        .honor-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .honor-list li:before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 关键词样式 */
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .keyword {
+            background: #f1f8ff;
+            border: 1px solid #d1e3ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #3498db;
+        }
+        
+        /* 寄语样式 */
+        .quote {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-style: italic;
+            font-size: 18px;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .quote:before {
+            content: '"';
+            font-size: 60px;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .quote:after {
+            content: '"';
+            font-size: 60px;
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            opacity: 0.3;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="card profile">
+                <img src="https://youke1.picui.cn/s1/2025/11/21/691fde4a5bf8e.jpg" alt="倪志俊" class="profile-img">
+                <h1 class="name">倪志俊</h1>
+                <p class="title">计算机科学与技术本科生</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>15179801453</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>1968280008@qq.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>大连海事大学</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card skills">
+                <h2 class="section-title">专业技能</h2>
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">SQL Server</span>
+                    <span class="skill-tag">团队协作</span>
+                    <span class="skill-tag">问题解决</span>
+                    <span class="skill-tag">快速学习</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">专业关键词</h2>
+                <div class="keywords">
+                    <span class="keyword">CS</span>
+                    <span class="keyword">秃头警告</span>
+                    <span class="keyword">修改buging</span>
+                    <span class="keyword">熬夜枸杞续命</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧内容 -->
+        <div class="main-content">
+            <div class="card">
+                <h2 class="section-title">个人简介</h2>
+                <p>热爱技术的计算机专业学子，系统掌握编程原理与工程实践，致力于成长为一名优秀的软件工程师，创造数字化价值。</p>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">教育背景</h2>
+                <div class="education-item">
+                    <h3 class="education-title">大连海事大学</h3>
+                    <p class="education-period">2023年至今</p>
+                    <p>计算机科学与技术专业 本科生</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">荣誉奖项</h2>
+                <div class="honor-item">
+                    <ul class="honor-list">
+                        <li>大连海事大学冬季长跑比赛</li>
+                        <li>学院冬季暖心衣物捐赠活动</li>
+                        <li>大连海事大学数学竞赛一等奖</li>
+                        <li>大连市数学竞答一等奖</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title">实验信息</h2>
+                <p><strong>实验一：构建个人主页</strong></p>
+                <p><strong>选课序号：12</strong></p>
+            </div>
+            
+            <div class="quote">
+                每一个不曾起舞的日子都是对生命的辜负
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 倪志俊 - 个人简历</p>
+    </footer>
+</body>
+</html>
